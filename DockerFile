@@ -1,0 +1,20 @@
+# Use PHP with Apache
+FROM php:8.2-apache
+
+# Install mysqli (for MySQL connection)
+RUN docker-php-ext-install mysqli && docker-php-ext-enable mysqli
+
+# Enable Apache rewrite module (if you need clean URLs)
+RUN a2enmod rewrite
+
+# Copy all project files into Apache's root folder
+COPY . /var/www/html/
+COPY config/000-default.conf /etc/apache2/sites-available/000-default.conf
+
+# Expose port (Render needs this)
+EXPOSE 10000
+
+# Tell Apache to listen on Render's port
+CMD ["apache2-foreground"]
+
+

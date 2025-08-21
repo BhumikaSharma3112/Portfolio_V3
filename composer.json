@@ -1,0 +1,5 @@
+{
+  "name": "my-php-app",
+  "description": "My PHP website on Render",
+  "require": {}
+}
